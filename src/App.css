@@ -1,0 +1,1261 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #F7F3E8;
+  background: #080808;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --gold: #D4AF37;
+  --gold-light: #F5D778;
+  --black: #080808;
+  --card: #171717;
+  --muted: #AAA18E;
+  --border: rgba(212,175,55,.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--black);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.regalia-app {
+  min-height: 100vh;
+  background: #080808;
+  color: #F7F3E8;
+  overflow: hidden;
+}
+
+.gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  color: #080808;
+  background: linear-gradient(135deg,#F5D778,#D4AF37);
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .2s;
+}
+
+.gold-button:hover {
+  background: #FFE69A;
+  transform: translateY(-2px);
+}
+
+.gold-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* HEADER */
+
+.site-header {
+  height: 88px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,.97);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.brand-name small {
+  margin-top: 5px;
+  color: #aaa18e;
+  font-family: 'Inter',sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.main-nav a {
+  color: #c9c4b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: color .2s;
+}
+
+.main-nav a:hover {
+  color: var(--gold);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 13px;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 11px;
+}
+
+.menu-button {
+  display: none;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 9px;
+}
+
+/* HERO */
+
+.hero-section {
+  min-height: 620px;
+  padding: 90px 9%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.62) 55%,rgba(0,0,0,.12)),
+    linear-gradient(0deg,#080808,transparent 30%),
+    url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=2000&q=85')
+    center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 700px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.hero-content h1 {
+  margin: 22px 0;
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: clamp(55px,8vw,105px);
+  font-weight: 800;
+  line-height: .95;
+  letter-spacing: 2px;
+}
+
+.hero-content h1 span {
+  color: var(--gold);
+}
+
+.hero-description {
+  max-width: 470px;
+  color: #c8c1b2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.hero-button {
+  margin-top: 25px;
+}
+
+.hero-bottom {
+  position: absolute;
+  right: 8%;
+  bottom: 38px;
+  left: 8%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--gold);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+/* SECTION COMMON */
+
+section {
+  scroll-margin-top: 100px;
+}
+
+.booking-section,
+.mileage-section,
+.membership-section,
+.shop-section,
+.rewards-section,
+.destinations-section,
+.flight-info-section {
+  padding: 85px 8%;
+}
+
+.section-title {
+  margin-bottom: 35px;
+}
+
+.section-eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.section-title h2 {
+  margin: 10px 0;
+  color: #F7F3E8;
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: clamp(35px,5vw,55px);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.section-title > p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* BOOKING */
+
+.booking-section {
+  background: #0c0c0c;
+}
+
+.booking-card {
+  padding: 28px;
+  background: #171717;
+  border: 1px solid var(--border);
+}
+
+.booking-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.booking-tabs button {
+  padding: 12px 20px;
+  color: #aaa18e;
+  background: #0b0b0b;
+  border: 1px solid #333;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.booking-tabs button.active {
+  color: #080808;
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.booking-fields {
+  display: grid;
+  grid-template-columns: 1fr 45px 1fr 1fr 1fr 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.booking-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-field label {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.booking-field input,
+.booking-field select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 10px;
+  color: #fff;
+  background: #090909;
+  border: 1px solid #393939;
+  border-radius: 2px;
+  outline: none;
+  font-size: 11px;
+}
+
+.booking-field input:focus,
+.booking-field select:focus {
+  border-color: var(--gold);
+}
+
+.booking-field select option {
+  background: #111;
+}
+
+.swap-button {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--gold);
+  background: #090909;
+  border: 1px solid var(--border);
+}
+
+.search-flights-button {
+  margin-top: 25px;
+  min-height: 48px;
+}
+
+.flight-results {
+  margin-top: 35px;
+}
+
+.flight-results h3 {
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 27px;
+}
+
+.flight-result {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 35px 1fr 1fr;
+  align-items: center;
+  gap: 15px;
+  margin-top: 12px;
+  padding: 22px;
+  background: #0c0c0c;
+  border: 1px solid #333;
+}
+
+.flight-result strong {
+  color: var(--gold-light);
+  font-size: 17px;
+}
+
+.flight-result p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.flight-result > svg {
+  color: var(--gold);
+}
+
+.demo-note {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* MILEAGE */
+
+.mileage-section {
+  background: #080808;
+}
+
+.mileage-card {
+  padding: 35px;
+  background: linear-gradient(135deg,#1b1b1b,#101010);
+  border: 1px solid var(--border);
+}
+
+.member-search label,
+.admin-card label {
+  display: block;
+  margin: 16px 0 9px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.member-search-row {
+  display: flex;
+  gap: 10px;
+}
+
+.member-search-row input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 15px;
+  color: white;
+  background: #080808;
+  border: 1px solid #444;
+  outline: none;
+}
+
+.member-search-row input:focus {
+  border-color: var(--gold);
+}
+
+.member-search-row button {
+  min-width: 125px;
+}
+
+.mileage-notice {
+  margin: 18px 0;
+  padding: 14px;
+  color: var(--gold-light);
+  background: rgba(212,175,55,.08);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.mileage-account {
+  margin-top: 25px;
+  padding: 30px;
+  background: #090909;
+  border: 1px solid var(--border);
+}
+
+.mileage-balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mileage-balance p,
+.membership-summary p {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.mileage-balance h2 {
+  margin: 10px 0;
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: clamp(40px,7vw,65px);
+}
+
+.mileage-balance h2 span {
+  font-size: 25px;
+}
+
+.mileage-balance > svg {
+  color: var(--gold);
+}
+
+.membership-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.membership-summary > div {
+  padding: 18px;
+  background: #171717;
+  border: 1px solid #333;
+}
+
+.membership-summary h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-light);
+  font-size: 14px;
+}
+
+.membership-summary h3 svg {
+  color: var(--gold);
+}
+
+.mileage-history {
+  margin-top: 30px;
+}
+
+.mileage-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+
+.mileage-history-heading h3,
+.mileage-history > h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 25px;
+}
+
+.mileage-history-heading h3 svg,
+.mileage-history > h3 svg {
+  color: var(--gold);
+}
+
+.mileage-history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 8px;
+  border-bottom: 1px solid #292929;
+}
+
+.mileage-history-item strong {
+  color: #eee;
+  font-size: 12px;
+}
+
+.mileage-history-item p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.mileage-history-item .mileage-plus {
+  color: #70c994;
+}
+
+.mileage-history-item .mileage-minus {
+  color: #e87979;
+}
+
+/* BACK BUTTON */
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  color: var(--gold);
+  background: transparent;
+  border: 1px solid var(--border);
+  font-size: 10px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.back-button:hover {
+  background: rgba(212,175,55,.1);
+  border-color: var(--gold);
+}
+
+/* MEMBERSHIP */
+
+.membership-section {
+  background: #101010;
+}
+
+.membership-grid {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 14px;
+}
+
+.membership-card {
+  padding: 25px 18px;
+  text-align: center;
+  background: #171717;
+  border: 1px solid #333;
+  transition: .2s;
+}
+
+.membership-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.membership-icon {
+  color: var(--gold);
+}
+
+.membership-card h3 {
+  margin: 15px 0 8px;
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 22px;
+}
+
+.membership-card p {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* SHOP */
+
+.shop-section {
+  background: #080808;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.shop-product-card {
+  min-width: 0;
+  padding: 25px;
+  background: #171717;
+  border: 1px solid #333;
+  transition: .2s;
+}
+
+.shop-product-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.shop-product-icon {
+  margin-bottom: 18px;
+  color: var(--gold);
+}
+
+.shop-product-info h3 {
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 25px;
+}
+
+.shop-product-info p {
+  min-height: 35px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.shop-product-info strong {
+  display: block;
+  margin: 15px 0 8px;
+  color: var(--gold-light);
+  font-size: 19px;
+}
+
+.shop-product-info span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.shop-product-card > button {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.shop-empty {
+  grid-column: 1 / -1;
+  padding: 40px;
+  color: var(--muted);
+  text-align: center;
+  background: #171717;
+  border: 1px dashed #555;
+}
+
+.shop-empty svg {
+  color: var(--gold);
+}
+
+/* REWARDS */
+
+.rewards-section {
+  background: #101010;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 18px;
+}
+
+.reward-card {
+  padding: 28px;
+  background: #171717;
+  border: 1px solid var(--border);
+}
+
+.reward-card > svg {
+  color: var(--gold);
+}
+
+.reward-card h3 {
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 26px;
+}
+
+.reward-card > strong {
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.reward-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* DESTINATIONS */
+
+.destinations-section {
+  background: #080808;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.destination-card {
+  min-height: 180px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  background: linear-gradient(145deg,#242019,#111);
+  border: 1px solid var(--border);
+  transition: .2s;
+}
+
+.destination-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.destination-card span {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.destination-card h3 {
+  margin: 10px 0 5px;
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 30px;
+}
+
+.destination-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* INFORMATION */
+
+.flight-info-section {
+  background: #101010;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 18px;
+}
+
+.info-card {
+  padding: 25px;
+  background: #171717;
+  border: 1px solid #333;
+}
+
+.info-card svg {
+  color: var(--gold);
+}
+
+.info-card h3 {
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 23px;
+}
+
+.info-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 55px 8%;
+  background: #050505;
+  border-top: 1px solid var(--border);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--gold);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.footer-brand small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-family: 'Inter',sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.site-footer > p {
+  color: #777;
+  font-size: 10px;
+}
+
+/* ADMIN */
+
+.admin-section {
+  min-height: 100vh;
+  padding: 45px 6%;
+  background:
+    radial-gradient(ellipse at top right,rgba(212,175,55,.07),transparent 40%),
+    #080808;
+}
+
+.admin-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.admin-card {
+  min-width: 0;
+  padding: 25px;
+  background: #171717;
+  border: 1px solid var(--border);
+}
+
+.admin-title {
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 42px;
+  letter-spacing: 1px;
+}
+
+.admin-card > p,
+.admin-container p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.admin-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-card input,
+.admin-card select,
+.admin-card textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 12px;
+  color: #fff;
+  background: #080808;
+  border: 1px solid #414141;
+  border-radius: 2px;
+  outline: none;
+  font-size: 12px;
+}
+
+.admin-card textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.admin-card input:focus,
+.admin-card select:focus,
+.admin-card textarea:focus {
+  border-color: var(--gold);
+}
+
+.admin-card input::placeholder,
+.member-search-row input::placeholder {
+  color: #777;
+}
+
+.admin-card button.gold-button {
+  margin-top: 12px;
+  min-height: 43px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.admin-dashboard {
+  display: grid;
+  gap: 15px;
+}
+
+.admin-section-heading h2 {
+  margin: 0;
+  color: var(--gold);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 27px;
+}
+
+.admin-section-heading p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.admin-card-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  color: var(--gold-light);
+  font-family: 'Barlow Condensed',sans-serif;
+  font-size: 21px;
+}
+
+.admin-card-title svg {
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #333;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  background: #111;
+  font-size: 11px;
+}
+
+.admin-table th {
+  padding: 15px;
+  color: var(--gold);
+  background: #202020;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 14px 15px;
+  color: #ddd;
+  border-top: 1px solid #333;
+  white-space: nowrap;
+}
+
+.admin-table select {
+  min-height: 35px;
+  padding: 7px;
+  color: white;
+  background: #080808;
+  border: 1px solid #444;
+}
+
+.small-gold-button {
+  padding: 9px 15px;
+  color: #080808;
+  background: var(--gold);
+  border: 0;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.admin-notice {
+  padding: 14px;
+  margin: 18px 0;
+  background: rgba(212,175,55,.08);
+  border: 1px solid var(--gold);
+  font-size: 12px;
+}
+
+.form-error {
+  color: #ff7777 !important;
+}
+
+/* MOBILE NAV */
+
+@media (max-width: 900px) {
+  .main-nav {
+    gap: 13px;
+  }
+
+  .main-nav a {
+    font-size: 9px;
+  }
+
+  .booking-fields {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .swap-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .membership-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .shop-grid,
+  .destination-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .admin-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    height: 72px;
+    padding: 0 5%;
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .menu-button {
+    display: grid;
+    place-items: center;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #101010;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 15px 5px;
+    border-bottom: 1px solid #292929;
+    font-size: 12px;
+  }
+
+  .hero-section {
+    min-height: 540px;
+    padding: 65px 7%;
+    background-position: 60% center;
+  }
+
+  .hero-content h1 {
+    font-size: 60px;
+  }
+
+  .hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .hero-bottom {
+    bottom: 25px;
+    font-size: 10px;
+  }
+
+  .booking-section,
+  .mileage-section,
+  .membership-section,
+  .shop-section,
+  .rewards-section,
+  .destinations-section,
+  .flight-info-section {
+    padding: 60px 5%;
+  }
+
+  .booking-card {
+    padding: 17px;
+  }
+
+  .booking-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .swap-button {
+    grid-column: auto;
+  }
+
+  .flight-result {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding: 17px;
+  }
+
+  .mileage-card {
+    padding: 18px;
+  }
+
+  .member-search-row {
+    flex-direction: column;
+  }
+
+  .member-search-row button {
+    min-height: 45px;
+  }
+
+  .mileage-account {
+    padding: 18px;
+  }
+
+  .membership-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .membership-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .shop-grid,
+  .rewards-grid,
+  .destination-grid,
+  .info-grid,
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mileage-history-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .site-footer {
+    padding: 40px 6%;
+  }
+
+  .admin-section {
+    padding: 25px 4%;
+  }
+
+  .admin-card {
+    padding: 18px;
+  }
+
+  .admin-title {
+    font-size: 32px;
+  }
+}
